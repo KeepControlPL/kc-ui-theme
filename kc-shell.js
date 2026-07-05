@@ -92,15 +92,23 @@
 
     /* ── Status pluginu (health poll) ── */
 
+    function setVersion(version) {
+        var v = document.getElementById('kc-version');
+        if (v && version) v.textContent = 'v' + version;
+    }
+
     function checkStatus() {
         var el = document.getElementById('kc-status');
         if (!el) return;
-        fetch(_cfg.base + '/health')
+        // /api/status zamiast /health: mówi ok ORAZ niesie wersję (SDK) —
+        // wersja uzupełnia się nawet gdy /plugin.json utknie w cache SW.
+        fetch(_cfg.base + '/api/status', { cache: 'no-store' })
             .then(function (r) { return r.json(); })
             .then(function (d) {
                 var ok = d && (d.ok === true || d.status === 'ok');
                 el.className = 'status ' + (ok ? 'online' : 'offline');
                 el.querySelector('.status-text').textContent = ok ? 'Online' : 'Offline';
+                if (d && d.version) setVersion(d.version);
             })
             .catch(function () {
                 el.className = 'status offline';
@@ -109,11 +117,10 @@
     }
 
     function loadVersion() {
-        fetch(_cfg.base + '/plugin.json')
+        fetch(_cfg.base + '/plugin.json', { cache: 'no-store' })
             .then(function (r) { return r.json(); })
             .then(function (m) {
-                var v = document.getElementById('kc-version');
-                if (v && m.version) v.textContent = 'v' + m.version;
+                setVersion(m.version);
                 if (m.name && !_cfg.name) {
                     document.querySelector('.kc-header h1').textContent = m.name;
                 }

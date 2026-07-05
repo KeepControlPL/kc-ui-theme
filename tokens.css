@@ -12,6 +12,11 @@
  */
 
 :root {
+  /* Natywne kontrolki (select + jego rozwijana lista, scrollbary, pickery)
+     rysowane przez przeglądarkę w ciemnym wariancie — bez tego popup
+     selecta jest BIAŁY niezależnie od CSS. */
+  color-scheme: dark;
+
   /* ── Tła ── */
   --kc-bg: #1a1a1a;            /* tło aplikacji */
   --kc-bg-secondary: #242424;  /* paski, nagłówki */

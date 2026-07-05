@@ -448,6 +448,7 @@
     function init() {
         var body = document.body;
         if (!body.hasAttribute('data-kc-shell')) return;
+        if (document.querySelector('.kc-header')) return; // guard: nie inicjuj 2×
         _cfg = {
             id: body.dataset.kcId,
             base: (body.dataset.kcBase || ('/' + body.dataset.kcId)).replace(/\/$/, ''),

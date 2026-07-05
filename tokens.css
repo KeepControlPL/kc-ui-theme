@@ -1,0 +1,71 @@
+/* kc-ui-theme — design tokens platformy KeepControl.
+ *
+ * JEDNO wspólne miejsce na wygląd: zmiana wartości tutaj przemalowuje
+ * Core i panele wszystkich pluginów, które importują ten plik
+ * (<link rel="stylesheet" href="/theme/tokens.css">).
+ *
+ * Serwowane przez nginx frontendu z bind-mountu katalogu kc-ui-theme
+ * (location /theme/) — edycja pliku działa OD RAZU, bez rebuildu obrazów.
+ *
+ * Konwencja nazw: --kc-* (PLUGIN_HANDBOOK §10). Paleta zharmonizowana
+ * z index.css Core i tokenami kc-* plugin-ogorki.
+ */
+
+:root {
+  /* ── Tła ── */
+  --kc-bg: #1a1a1a;            /* tło aplikacji */
+  --kc-bg-secondary: #242424;  /* paski, nagłówki */
+  --kc-bg-card: #222222;       /* karty */
+  --kc-bg-surface: #2a2a2a;    /* powierzchnie, modale */
+  --kc-bg-input: #2a2a2a;      /* pola formularzy */
+  --kc-bg-hover: #2f2f2f;      /* hover wierszy/przycisków */
+
+  /* ── Obrysy ── */
+  --kc-border: #333333;
+  --kc-border-input: #444444;
+
+  /* ── Tekst ── */
+  --kc-text: #e4e6f0;
+  --kc-text-muted: #888888;
+
+  /* ── Akcent ── */
+  --kc-accent: #F5A623;
+  --kc-accent-hover: #ffb840;
+  --kc-accent-dark: #d4891e;
+  --kc-accent-dim: rgba(245, 166, 35, 0.15);
+
+  /* ── Statusy ── */
+  --kc-success: #4CAF50;
+  --kc-warning: #FF9800;
+  --kc-error: #F44336;
+  --kc-danger: #e74c3c;        /* przyciski destrukcyjne (odcień Core) */
+
+  /* ── Geometria ── */
+  --kc-radius: 10px;
+  --kc-radius-card: 8px;
+
+  /* ── Typografia ── */
+  --kc-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  --kc-font-mono: "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ── Aliasy legacy (nazwy używane dziś przez SPA Core) ──
+ * Pozwalają Core konsumować tokeny bez masowego rename'u index.css.
+ * Docelowo Core przechodzi na --kc-* i aliasy znikają. */
+:root {
+  --bg-primary: var(--kc-bg);
+  --bg-secondary: var(--kc-bg-secondary);
+  --bg-surface: var(--kc-bg-surface);
+  --bg-hover: var(--kc-bg-hover);
+  --bg-input: var(--kc-bg-input);
+  --border: var(--kc-border);
+  --border-input: var(--kc-border-input);
+  --text-primary: var(--kc-text);
+  --text-secondary: var(--kc-text-muted);
+  --accent: var(--kc-accent);
+  --accent-hover: var(--kc-accent-hover);
+  --accent-dim: var(--kc-accent-dim);
+  --danger: var(--kc-danger);
+  --radius: var(--kc-radius);
+}

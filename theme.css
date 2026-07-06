@@ -351,3 +351,67 @@ footer {
     border-top: 1px solid var(--kc-bg-surface);
     margin-top: auto;
 }
+
+/* ── Responsywność (mobile-first, każdy panel na shellu dostaje za darmo) ──
+ * Wymaganie Mateusza 2026-07-06: panele muszą się ZAWSZE dobrze
+ * wyświetlać na telefonie — to obowiązek shella, nie każdego pluginu. */
+
+/* Tabele nigdy nie rozpychają layoutu — przewijają się poziomo w karcie. */
+.card-body {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+}
+
+.card-body table {
+    min-width: 560px; /* poniżej tego kolumny robią się nieczytelne — scroll */
+}
+
+/* Formularze i akcje zawijają się zamiast wystawać poza ekran. */
+.card-header { flex-wrap: wrap; }
+.card-header > div { flex-wrap: wrap; }
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="email"],
+input[type="datetime-local"],
+select,
+textarea {
+    max-width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 640px) {
+    header.kc-header,
+    body[data-kc-shell] > header {
+        padding: 0.65rem 0.9rem;
+        gap: 0.6rem;
+    }
+
+    .logo h1 { font-size: 17px; }
+    .logo-icon { font-size: 20px; }
+    .status { font-size: 12px; }
+
+    .tabs { padding: 0 0.4rem; }
+    .tab {
+        padding: 0.6rem 0.8rem;
+        font-size: 13px;
+    }
+
+    .tab-panel { padding: 0.75rem; }
+    .card { padding: 0.9rem; }
+    .card + .card { margin-top: 0.9rem; }
+
+    .btn { padding: 0.5rem 0.9rem; }
+
+    /* Karta-nagłówek: tytuł nad przyciskami zamiast walki o szerokość. */
+    .card-header h2 { flex-basis: 100%; }
+
+    .toast {
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        text-align: center;
+    }
+}
